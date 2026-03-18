@@ -1,65 +1,131 @@
-import Image from "next/image";
+"use client";
+
+import { useRef, useState } from "react";
+import FileInput from "@/components/FileInput";
+import ResultPanel from "@/components/ResultPanel";
+import EvalPanel from "@/components/EvalPanel";
+import { AnalysisResult, EvalResult, UploadedFile } from "@/lib/types";
 
 export default function Home() {
+  const [files, setFiles] = useState<UploadedFile[]>([]);
+  const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
+  const [evalResult, setEvalResult] = useState<EvalResult | null>(null);
+  const [analyzing, setAnalyzing] = useState(false);
+  const [evaling, setEvaling] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  function cancel() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setAnalyzing(false);
+    setEvaling(false);
+  }
+
+  async function handleAnalyze() {
+    abortRef.current = new AbortController();
+    setAnalyzing(true);
+    setError(null);
+    setAnalysisResult(null);
+    setEvalResult(null);
+
+    try {
+      const res = await fetch("/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ files }),
+        signal: abortRef.current.signal,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Analysis failed");
+      setAnalysisResult(data);
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") {
+        setError(e instanceof Error ? e.message : "Unknown error");
+      }
+    } finally {
+      setAnalyzing(false);
+    }
+  }
+
+  async function handleEval() {
+    if (!analysisResult) return;
+    abortRef.current = new AbortController();
+    setEvaling(true);
+    setError(null);
+
+    try {
+      const res = await fetch("/api/eval", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          result: analysisResult,
+          originalFiles: files.map((f) => ({ name: f.name, content: f.content })),
+        }),
+        signal: abortRef.current.signal,
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Evaluation failed");
+      setEvalResult(data);
+    } catch (e) {
+      if ((e as Error).name !== "AbortError") {
+        setError(e instanceof Error ? e.message : "Unknown error");
+      }
+    } finally {
+      setEvaling(false);
+    }
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-gray-50 flex flex-col">
+      {/* Header */}
+      <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center gap-3">
+        <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
+          R
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div>
+          <h1 className="font-bold text-gray-900 leading-none">Riley&apos;s Library</h1>
+          <p className="text-xs text-gray-400">Interview prep document merger</p>
         </div>
+      </header>
+
+      {/* Error banner */}
+      {error && (
+        <div className="bg-red-50 border-b border-red-200 px-6 py-2 text-sm text-red-700 flex items-center justify-between">
+          <span>⚠️ {error}</span>
+          <button onClick={() => setError(null)} className="text-red-400 hover:text-red-600">✕</button>
+        </div>
+      )}
+
+      {/* Two-panel layout */}
+      <main className="flex flex-1 overflow-hidden">
+        {/* Left panel */}
+        <aside className="w-80 shrink-0 bg-white border-r border-gray-200 p-5 flex flex-col overflow-y-auto">
+          <FileInput
+            files={files}
+            onChange={setFiles}
+            onAnalyze={handleAnalyze}
+            loading={analyzing}
+            onCancel={cancel}
+          />
+        </aside>
+
+        {/* Right panel */}
+        <section className="flex-1 p-6 overflow-y-auto">
+          <ResultPanel
+            result={analysisResult}
+            loading={analyzing}
+            onEval={handleEval}
+            evalLoading={evaling}
+            onCancel={cancel}
+          />
+        </section>
       </main>
+
+      {/* Eval modal */}
+      {evalResult && (
+        <EvalPanel result={evalResult} onClose={() => setEvalResult(null)} />
+      )}
     </div>
   );
 }

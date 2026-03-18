@@ -1,0 +1,81 @@
+TELL ME ABOUT YOURSELF
+
+I am a product manager with a focus on the ecommerce industry. My strength lies in experiencing two major parties of ecommerce — customers and sellers.
+
+I started my career as a PM at a fashion ecommerce company managing 30 different brands across web and mobile. I focused first on optimizing the marketing experience — analyzing customer journeys, managing content, delivery channels, and timing — which contributed to KPIs like sales and conversion. Later, I delivered key commerce features including live commerce and search term suggestions, driving customer acquisition and conversion.
+
+After that, I joined Amazon's selling partners team, focused on tackling B2B brand owners' pain points around updating product detail pages.
+
+---
+
+BEHAVIORAL QUESTIONS
+
+Q: Tell me about the time you developed a product end to end to solve a problem.
+
+S: During COVID, customers were missing the in-store shopping experience due to restrictions on outside activities. Internally, our return rate was increasing from 20% to 30%, while ecommerce overall was growing.
+
+T: I needed to tackle customers' pain points around lacking in-store experience — browsing with friends, talking to sales clerks, getting detailed product information.
+
+A: I introduced a live commerce feature. To differentiate, we selected our own brand managers and designers as show hosts rather than hiring external hosts — focusing on authentic communication and giving customers the nostalgia and detail they missed. When a verbal abuse issue arose during a live show, I led a rapid solution: instead of waiting 3 weeks for an NLP feature, I worked with a junior engineer's suggestion to manually compile and filter offensive words — completing it in 4 days.
+
+R: Return rate improved. Customer engagement increased. The verbal abuse filter was deployed within a week.
+
+---
+
+Q: Tell me about a time you had to make a fast decision with limited data or resources.
+
+S: During the live commerce launch, we discovered a verbal abuse problem mid-show. We had 5 business days until the next show.
+
+T: Engineering estimated 3 weeks to build an NLP-based filter. I had to decide: skip the next show, disable comments, or find a faster path.
+
+A: I reached out broadly via Slack and a junior engineer suggested a manual word list approach. We downloaded previous comments, compiled sensitive words, supplemented with open-source data, built and tested the filter — all in 4 days.
+
+R: We ran the next show on schedule with zero verbal abuse incidents.
+
+---
+
+Q: Tell me about a time you analyzed data deeply.
+
+S: The marketing main page operated through weekly meetings where leads from brand, sales, and marketing teams debated which brands to promote each day.
+
+T: I suspected we were optimizing the wrong variable — debating promotions rather than finding a mechanism that could drive sales across all brand tiers.
+
+A: I grouped brands into mega, big, and new categories and held separate discovery sessions with each. Mega brands wanted guaranteed daily sales goals. Small brands wanted impressions and customer data. I redesigned the page operation to serve all segments, enabling a real-time data pipeline to support dynamic content.
+
+R: 0% failure rate within 1 year, while continuing to hit sales goals.
+
+---
+
+Q: Tell me about a time you showed ownership.
+
+S: Our team was heavily relying on text messages for marketing delivery — spending 30 cents per text, resulting in a large monthly budget.
+
+T: I believed we could reduce costs without sacrificing performance by shifting to push notifications.
+
+A: I ran an A/B test. Push notifications showed higher open rates but lower conversion. I hypothesized this was because push disappears after being tapped. I added an in-app notification archive so users could revisit messages, and ran another round of testing. I also shared monthly insights and best practices across the org to build buy-in.
+
+R: Reduced text messaging budget by 30%. Push notification conversion improved after the in-app archive was added.
+
+---
+
+Q: Tell me about a hard prioritization decision.
+
+S: We were evaluating a 3rd party payment partner.
+
+T: Option A offered faster checkout but slower returns. Option B offered slower checkout but faster returns.
+
+A: I chose Option A. The number of customers going through checkout was significantly higher than those initiating returns. For the return process, we mitigated dissatisfaction by setting clear expectations upfront in the UX. I partnered with the UX designer to add messaging that prepared customers for the return timeline.
+
+R: Checkout conversion improved. Return-related complaints were managed through UX communication rather than requiring a technical overhaul.
+
+---
+
+Q: Tell me about a time you earned trust across teams.
+
+S: I identified that brand owners were struggling to update product detail pages on our platform. Multiple teams were involved in this space with overlapping ownership.
+
+T: I needed to align several teams on a shared solution — some of whom didn't initially agree.
+
+A: I created a shared doc with all progress, updates, and context visible to everyone. When one team disagreed with the proposed solution, I asked them to walk me through their objections. I found an alternative that satisfied their concerns while still solving the core problem — a solution that brought in more diverse perspectives.
+
+R: All teams aligned. The second solution — which incorporated the dissenting team's input — turned out to be stronger than the original.

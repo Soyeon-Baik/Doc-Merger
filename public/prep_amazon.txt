@@ -1,0 +1,57 @@
+TELL ME ABOUT YOURSELF
+
+I'm a PM with 5 years of experience in ecommerce. I've worked on both sides — customer-facing features and seller tools.
+
+---
+
+Q: Tell me about yourself.
+
+I'm a product manager with a background in ecommerce, working across customer experience and seller tools. I started at a fashion ecommerce company where I led marketing personalization and live commerce features. Then I moved to Amazon to work on seller-facing tools, helping brand owners manage their product listings more efficiently.
+
+---
+
+Q: Tell me about a time you delivered results under pressure.
+
+S: During COVID, our ecommerce platform was seeing increased demand but also a rising return rate.
+
+T: I needed to find a way to reduce returns while capturing new customer demand.
+
+A: I proposed and led a live commerce feature. We launched an MVP quickly using our own brand managers as hosts.
+
+R: Return rate dropped from 30% to 15%. Customer engagement went up.
+
+---
+
+Q: Tell me about a time you worked with cross-functional teams.
+
+S: At Amazon, brand owners couldn't edit their brand name on product listings without contacting customer service. This was creating a large volume of support tickets — around half of our contact volume.
+
+T: Fixing this required coordination across multiple teams: Brand Registry, Matching, Reconciliation, and Listing.
+
+A: I started with Brand Registry as the key dependency. Once they were on board, I worked through each team's concerns one by one.
+
+R: Secured alignment from all teams. Projected cost savings from reduced support contacts.
+
+---
+
+Q: Tell me about a time you showed ownership.
+
+S: Our marketing team was spending heavily on SMS — adding up to a large monthly cost.
+
+T: I believed we could reduce costs by shifting to push notifications.
+
+A: I ran an A/B test. Push showed higher open rates but the results on conversion were mixed. I shared findings with the org but didn't get to complete the follow-up experiment before moving teams.
+
+R: Initial test showed promise but full impact was not measured.
+
+---
+
+Q: Tell me about a hard prioritization decision.
+
+S: We were evaluating a 3rd party payment partner with two options — faster checkout or faster returns, but not both.
+
+T: I had to choose which mattered more to customers.
+
+A: I chose faster checkout because more customers go through checkout than returns. I worked with UX to set expectations around the return timeline.
+
+R: Checkout conversion improved slightly. Some complaints around return speed persisted.

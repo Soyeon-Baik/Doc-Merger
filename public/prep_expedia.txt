@@ -1,0 +1,57 @@
+TELL ME ABOUT YOURSELF
+
+I'm a PM specializing in search, personalization, and AI-driven product experiences across consumer and B2B.
+
+---
+
+Q: Tell me about yourself.
+
+I'm a product manager with deep experience in ecommerce search and personalization. I started building customer-facing commerce features — including live commerce, which grew mobile sales by 300% YoY and cut return rates significantly. I then moved into B2B at Amazon, working on seller listing tools and large-scale cross-team alignment.
+
+Most recently at Samsung, I launched an AI-based search engine that increased first-result CTR by 45% and a personalized add-on module that increased AOV by 15%. I hold a Master's in Business Analytics.
+
+What draws me to Expedia is the opportunity to apply personalization at global scale, where product decisions shape how people experience travel.
+
+---
+
+Q: Tell me about a time you delivered results under pressure.
+
+S: During COVID, our platform's return rate climbed while customer demand for in-store experience went unmet. Competitors were expanding fast.
+
+T: I needed to build a product that replicated the in-store experience online — social interaction, real-time Q&A, detailed product context.
+
+A: I led the full launch of a live commerce feature. I worked with category managers to pick the right products, with UX and engineering on a mobile-first stream experience, and with CRM to trigger personalized follow-ups based on engagement signals. Our MVP launched with basic streaming, then we added live chat and Q&A after research showed interaction was the key confidence driver.
+
+R: Live participation grew 250% YoY. Mobile sales during shows grew 300% YoY. Post-show CRM messages had 40% higher CTR. Return rate improvement was meaningful but exact figures varied by category.
+
+---
+
+Q: Tell me about a time you had a disagreement with a technical counterpart.
+
+S: At Samsung, I wanted to launch AI search immediately. Engineering prioritized a PIM migration — a 9-month project — pushing AI search to late 2025.
+
+T: I had to balance speed to market against long-term system stability.
+
+A: After two weeks of debate, I reframed the conversation: instead of fighting over timelines, I asked what AI search needed to succeed long-term. I organized a technical deep-dive, and engineering showed that the legacy data layer would introduce latency and rework. I negotiated a formal commitment — AI search first in queue post-PIM. I secured this across engineering leadership.
+
+R: AI search launched on a stable foundation. The team dynamic improved significantly and we built communication norms we still use.
+
+---
+
+Q: Tell me about a time you aligned a large group of stakeholders.
+
+S: At Amazon, Brand Owners couldn't update their brand names without calling customer service — driving 67% of our support contact volume.
+
+T: The fix required changes across 4 teams — Brand Registry, Matching, Reconciliation, and Listing — each with conflicting priorities.
+
+A: I identified Brand Registry as the critical enabler and secured their buy-in first by offering a mutual benefit: integrating their registration flow into our tools increased their data coverage. I then addressed each team's objections individually and created shared success metrics so every team had a reason to commit.
+
+R: All 4 teams committed resources. Projected $1.4M annual savings. I transitioned before full execution but left a fully aligned roadmap.
+
+---
+
+Q: Why Expedia?
+
+Two reasons: scale of impact and platform nature.
+
+Expedia reaches travelers at every point in their journey — inspiration, planning, booking, post-trip. That recurring touchpoint is rare. More importantly, Expedia's product experience is the reason people come — not just a means to transact. PM decisions here directly drive user delight. The Personalization Platform work aligns closely with what I've been doing at Samsung.
